@@ -17,7 +17,38 @@ ACCESS = A AND B
 
 \\ Observation
 If either input is switched OFF, the output becomes 0 and the LED turns OFF.
+\\Code 
+#include <stdio.h>
 
+// Returns 1 if access is granted, 0 if denied
+int checkAccess(int A, int B)
+{
+    if (A && B)
+        return 1;
+    else
+        return 0;
+}
+
+int main()
+{
+    int A, B, ACCESS;
+    printf("Digital Security Access System\n");
+    printf("Boolean Expression: ACCESS = A . B\n\n");
+    printf("A  B  ACCESS  Result\n");
+    // Test all four input combinations
+    for (A = 0; A <= 1; A++)
+    {
+    for (B = 0; B <= 1; B++)
+        {
+        ACCESS = checkAccess(A, B);
+     if (ACCESS == 1)
+                printf("%d  %d    %d     ACCESS GRANTED\n", A, B, ACCESS);
+            else
+                printf("%d  %d    %d     ACCESS DENIED\n", A, B, ACCESS);
+  }
+  }
+ return 0;
+}
 \\ Comparison
 The circuit and the C program gave the same result for all four inputs.
 
